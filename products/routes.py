@@ -15,6 +15,16 @@ def get_product(product_id):
     product = Product.query.get_or_404(product_id)
     return jsonify({"id": product.id, "name": product.name, "price": product.price, "description": product.description})
 
+@products_bp.route('/products/<int:product_id>', methods=['PUT'])
+def update_product(product_id):
+    product = Product.query.get_or_404(product_id)
+    data = request.get_json()
+    product.name = data.get('name')
+    product.price = data.get('price')
+    product.description = data.get('description')
+    db.session.commit()
+    return jsonify({"message": "Product updated successfully", "product": {"id": product.id, "name": product.name, "price": product.price, "description": product.description}, }), 200
+
 
 @products_bp.route('/create-product', methods=['POST'])
 def create_product():

@@ -131,5 +131,18 @@ http://127.0.0.1:8000/create-product
 
 GET
 http://127.0.0.1:8000/products/1
+
+PUT
+http://127.0.0.1:8000/products/1
+{
+  "name": "Product 2",
+  "price": 100.0,
+  "description": "Sample Product 2"
+}
+
+DELETE
+http://127.0.0.1:8000/products/1
+
+
 ```
 

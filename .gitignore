@@ -28,7 +28,6 @@ wheels/
 
 # Flask
 instance/
-instance/*
 .webassets-cache
 
 # Database

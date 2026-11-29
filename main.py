@@ -4,12 +4,13 @@ from db import db
 from dotenv import load_dotenv
 import os
 from uuid import UUID
+from products.routes import products_bp
 UPLOAD_FOLDER = 'uploads'
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 load_dotenv()  # Load environment variables from .env file
 app = Flask(__name__)
 # app.secret_key = os.getenv("SECRET_KEY")  # Replace with a secure key in production
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///site.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("SQLALCHEMY_DATABASE_URI")  # Replace with your actual database URI
 app.config['SECRET_KEY'] = os.getenv("SECRET_KEY")
 db.init_app(app)
 app.errorhandler(404)
@@ -19,6 +20,7 @@ from models import User, Post, Comment, Category
 from api import api_bp
 
 app.register_blueprint(api_bp)
+app.register_blueprint(products_bp)
 
 @app.errorhandler(404)
 def page_not_found(error):

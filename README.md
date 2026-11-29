@@ -23,6 +23,7 @@ This is a Flask web application that demonstrates database models with relations
    pip install Flask-SQLAlchemy
    pip install -r requirements.txt
    pip freeze > requirements.txt
+   python3 -m pip install python-dotenv
    ```
 
 ## Running the Application

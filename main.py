@@ -1,15 +1,16 @@
 from datetime import datetime
 from flask import Flask, flash,session, render_template, request, jsonify, redirect, url_for
 from db import db
+from dotenv import load_dotenv
 import os
 from uuid import UUID
 UPLOAD_FOLDER = 'uploads'
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
-
+load_dotenv()  # Load environment variables from .env file
 app = Flask(__name__)
-app.secret_key = 'your_secret_key_here'  # Replace with a secure key in production
+# app.secret_key = os.getenv("SECRET_KEY")  # Replace with a secure key in production
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///site.db'
-app.config['SECRET_KEY'] = 'add_secret_key_here'
+app.config['SECRET_KEY'] = os.getenv("SECRET_KEY")
 db.init_app(app)
 app.errorhandler(404)
 
@@ -51,6 +52,8 @@ def test500():
 
 @app.route("/home")
 def home():
+    app_name = os.getenv("APP_NAME")
+    # return f"Welcome to {app_name}!"
     return render_template("home.html")
 
 

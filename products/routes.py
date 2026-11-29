@@ -26,6 +26,15 @@ def update_product(product_id):
     return jsonify({"message": "Product updated successfully", "product": {"id": product.id, "name": product.name, "price": product.price, "description": product.description}, }), 200
 
 
+@products_bp.route('/products/<int:product_id>', methods=['DELETE'])
+def delete_product(product_id):
+    product = Product.query.get_or_404(product_id)
+    db.session.delete(product)
+    db.session.commit()
+    return jsonify({"message": "Product deleted successfully"}), 200 
+
+
+
 @products_bp.route('/create-product', methods=['POST'])
 def create_product():
     #p = Product(name="Sample Product", price=19.99, description="This is a sample product.")

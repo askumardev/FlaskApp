@@ -119,11 +119,17 @@ FlaskApp/
 
 ```
 localhost:8000/static/sample.pdf
+
+POST
 http://127.0.0.1:8000/create-product
 {
   "name": "Product 2",
   "price": 100.0,
   "description": "Sample Product 2"
 }
+
+
+GET
+http://127.0.0.1:8000/products/1
 ```
 

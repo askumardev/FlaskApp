@@ -6,7 +6,14 @@ products_bp = Blueprint('products', __name__)
 
 @products_bp.route('/products', methods=['GET'])
 def products():
-    return render_template("products.html")
+    products = Product.query.all()
+    return render_template("products.html", products=products)
+
+
+@products_bp.route('/products/<int:product_id>', methods=['GET'])
+def get_product(product_id):
+    product = Product.query.get_or_404(product_id)
+    return jsonify({"id": product.id, "name": product.name, "price": product.price, "description": product.description})
 
 
 @products_bp.route('/create-product', methods=['POST'])

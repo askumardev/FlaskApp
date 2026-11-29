@@ -1,7 +1,10 @@
 from datetime import datetime
 from flask import Flask, flash,session, render_template, request, jsonify, redirect, url_for
 from db import db
+import os
 from uuid import UUID
+UPLOAD_FOLDER = 'uploads'
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 app = Flask(__name__)
 app.secret_key = 'your_secret_key_here'  # Replace with a secure key in production
@@ -70,6 +73,18 @@ def logout():
 def tail_home():
     return render_template("tail_home.html")
 
+@app.route("/upload", methods=["GET", "POST"])
+def upload():
+    if request.method == "POST":
+        file = request.files.get("file")
+        if not file:
+            flash("No file selected for uploading.", "warning")
+        if file.filename == "":
+            flash("No file selected for uploading.", "warning")
+        if file:
+            file.save(os.path.join(UPLOAD_FOLDER, file.filename))
+            flash(f"File '{file.filename}' uploaded successfully.", "success")
+    return render_template("upload.html")
 
 @app.route("/", methods=["GET", "POST"])
 def hello_world():
